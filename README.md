@@ -4,6 +4,8 @@ Un viale di candele accese su un pavimento dorato, da percorrere con la rotella 
 
 L'utility nasce per la CodePen Challenge "create a Pen with a warm winter glow". L'obiettivo è un augurio per l'anno nuovo che si scopre solo allontanandosi: da vicino è una passeggiata fra le candele, da lontano è un numero.
 
+**Demo su CodePen:** https://codepen.io/qpcmos/pen/01a2c8df-9c33-77bf-a8a3-f160d90bad3c
+
 Tutto è disegnato dal codice, senza immagini, modelli 3D o file audio: 365 candele diverse, una per ogni giorno dell'anno, alte da 3 a 14 cm, lungo un percorso di 25 metri. Three.js fa da motore, gli shader sono scritti su misura.
 
 - **Rotella, swipe verticale o frecce** (su va avanti, giù torna indietro): si cammina fra le candele; in fondo la camera sale da sola, e scorrendo indietro si torna giù
