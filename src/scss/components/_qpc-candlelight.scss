@@ -1,0 +1,292 @@
+// candlelight: la scena a tutta pagina, con i pulsanti in basso
+.qpc-candlelight {
+  --soft: color-mix(in srgb, #fff 72%, rgb(var(--glow))); // i testi prendono la tinta della fiamma
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: var(--soft);
+  font-family: "Inter", system-ui, sans-serif;
+  // lo scroll non muove la pagina: rotella e dita guidano la camera (vedi JS)
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &__stage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity .35s;
+  }
+
+  &.is-ready &__stage { opacity: 1; }
+
+  // movimento ridotto: una dissolvenza al posto del volo
+  &.is-fading &__stage { opacity: 0; }
+
+  // consigli: uno alla volta, sopra i pulsanti
+  &__hints {
+    position: absolute;
+    right: 1rem;
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    left: 1rem;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+    transition: opacity .3s;
+  }
+
+  &__hint {
+    grid-area: 1 / 1;
+    font-size: .875rem;
+    letter-spacing: .01em;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 0 .75rem #000, 0 0 .25rem #000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s, visibility .6s;
+
+    &.is-active {
+      opacity: .85;
+      visibility: visible;
+    }
+  }
+
+  // «Clicca» con il mouse, «Tocca» con le dita
+  [data-pointer="coarse"] { display: none; }
+
+  @media (pointer: coarse) {
+    [data-pointer="fine"] { display: none; }
+    [data-pointer="coarse"] { display: inline; }
+  }
+
+  &__controls {
+    position: absolute;
+    right: 1rem;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    left: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    pointer-events: none;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: .5rem 1.125rem .5rem .875rem;
+    border: 1px solid rgb(var(--glow) / .22);
+    border-radius: 2rem;
+    background: rgb(12 7 4 / .55);
+    color: inherit;
+    font: 500 .8125rem/1.2 "Inter", system-ui, sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+    backdrop-filter: blur(.75rem);
+    -webkit-backdrop-filter: blur(.75rem);
+    transition: border-color .3s, background-color .3s, color .3s;
+
+    &:hover { border-color: rgb(var(--glow) / .6); }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--glow));
+      outline-offset: 3px;
+    }
+
+    &[aria-pressed="true"],
+    :has(:popover-open) &[popovertarget] {
+      border-color: rgb(var(--glow) / .55);
+      background: rgb(var(--glow) / .2);
+    }
+
+    svg {
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__waves { transition: opacity .3s; }
+  [aria-pressed="false"] &__waves { opacity: .2; }
+
+  &__fire {
+    fill: rgb(var(--glow));
+    stroke: none;
+    transition: fill .6s;
+  }
+
+  // colori della fiamma: il pannello esce dal suo pulsante, poi le fiammelle si
+  // accendono in fila
+  &__flames {
+    --shut: translateY(2rem) scale(.86); // da chiuso
+
+    position: fixed;
+    inset: auto 0 calc(5.25rem + env(safe-area-inset-bottom));
+    display: grid; // anche da chiuso: Firefox e Safari non lo animano, visibility sì
+    grid-template-columns: repeat(11, 4.25rem);
+    width: fit-content;
+    margin: 0 auto;
+    padding: .75rem .75rem .625rem;
+    overflow: visible;
+    border: 1px solid rgb(var(--glow) / .22);
+    border-radius: 1.5rem;
+    background: rgb(12 7 4 / .72);
+    color: inherit;
+    opacity: 0;
+    visibility: hidden;
+    transform: var(--shut);
+    transform-origin: 63% 100%; // sopra «Colore fiamma»
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+    transition: opacity .25s, visibility .25s, transform .25s ease-in, border-color .25s;
+
+    &:popover-open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-duration: .55s;
+      transition-timing-function: cubic-bezier(.2, 1.3, .4, 1);
+    }
+  }
+
+  // i consigli lasciano il posto al pannello
+  &:has(&__flames:popover-open) &__hints { opacity: 0; }
+
+  &__caption {
+    grid-column: 1 / -1;
+    margin: 0 0 .375rem;
+    font-size: .8125rem;
+    text-align: center;
+    opacity: .7;
+  }
+
+  &__flame {
+    --flame: 255 143 53;
+
+    display: grid;
+    justify-items: center;
+    padding: 1.125rem 0 .5rem;
+    border: 0;
+    border-radius: 1rem;
+    background: none;
+    color: inherit;
+    font: 400 .6875rem/1.3 "Inter", system-ui, sans-serif;
+    cursor: pointer;
+    transition: background-color .3s;
+
+    // una goccia: un quadrato con tre angoli tondi, girato sulla punta e stretto
+    &::before {
+      content: "";
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-bottom: .75rem;
+      border-radius: 0 58% 58%;
+      background: radial-gradient(circle at 66% 66%, #fff 12%, rgb(var(--flame)) 62%);
+      box-shadow: 0 0 1rem rgb(var(--flame) / .55);
+      transform: scale(.55, 1.05) rotate(45deg);
+      transition: transform .5s cubic-bezier(.3, 2.4, .5, 1);
+    }
+
+    :popover-open > &::before { animation: qpc-flame .6s calc(var(--n) * 40ms + 120ms) backwards; }
+
+    b {
+      font-size: .9375rem;
+      font-weight: 600;
+    }
+
+    &:hover { background: rgb(var(--flame) / .12); }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--flame));
+      outline-offset: -2px;
+    }
+
+    &[aria-pressed="true"] {
+      background: rgb(var(--flame) / .24);
+
+      &::before { transform: scale(.68, 1.3) rotate(45deg); }
+    }
+  }
+
+  [data-flame="mix"]::before { background: linear-gradient(135deg in oklab, #6affe8 20%, #ffc641 45%, #ff94ee 65%, #a5d4ff 90%); }
+
+  // schermi stretti: icona sopra, testo sotto
+  @media (max-width: 40rem) {
+    &__controls { gap: .375rem; }
+
+    &__hints { bottom: calc(6.75rem + env(safe-area-inset-bottom)); }
+
+    &__flames {
+      bottom: calc(6.25rem + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(6, 1fr);
+      width: calc(100% - 1.5rem);
+    }
+
+    &__flame {
+      padding-top: .875rem;
+
+      &::before { margin-bottom: .5rem; }
+    }
+
+    [data-flame="mix"] { grid-column: span 2; }
+
+    &__button {
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      gap: .3125rem;
+      padding: .5625rem .25rem;
+      border-radius: 1rem;
+      font-size: .6875rem;
+    }
+  }
+
+  // telefono in orizzontale: il pannello non deve coprire le candele
+  @media (max-height: 30rem) {
+    &__caption { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__hint,
+    &__button,
+    &__fire,
+    &__flame { transition: none; }
+
+    &__flames { --shut: none; } // solo la dissolvenza
+
+    &__flames &__flame::before {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+
+// una fiammella che prende: nasce dallo stoppino, si allunga e si calma
+@keyframes qpc-flame {
+  from {
+    opacity: 0;
+    transform: translateY(60%) scale(.1) rotate(45deg);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(-14%) scale(.44, 1.5) rotate(45deg);
+  }
+}

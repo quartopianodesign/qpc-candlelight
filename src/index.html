@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QPC Candlelight</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <section class="qpc-candlelight" aria-label="2027 scritto con le candele">
+    <canvas class="qpc-candlelight__stage" aria-hidden="true"></canvas>
+
+    <ul class="qpc-candlelight__hints">
+      <li class="qpc-candlelight__hint" data-hint="scroll">🕯️ Scorri per camminare fra le candele fino alla fine! 🕯️</li>
+      <li class="qpc-candlelight__hint" data-hint="out"><span data-pointer="fine">Clicca</span><span data-pointer="coarse">Tocca</span> una candela per spegnerla</li>
+      <li class="qpc-candlelight__hint" data-hint="lit">Tieni premuto: un cerino la riaccende</li>
+    </ul>
+
+    <div class="qpc-candlelight__controls" role="group" aria-label="Comandi">
+      <button class="qpc-candlelight__button" type="button" data-action="overview" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4H20v5.5M20 4l-6.5 6.5M9.5 20H4v-5.5M4 20l6.5-6.5"/></svg>
+        Vista dall'alto
+      </button>
+      <button class="qpc-candlelight__button" type="button" data-action="start">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5v5h5M4.6 9.5A8 8 0 1 1 4 13"/></svg>
+        Torna all'inizio
+      </button>
+      <button class="qpc-candlelight__button" type="button" popovertarget="qpc-flames">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="qpc-candlelight__fire" d="M12.5 2c.3 3.3 2 4.7 3.5 6.5 1.5 1.8 2.5 3.7 2.5 6.2a6.5 6.5 0 0 1-13 0c0-2.2.9-3.9 2.3-5.4.2 1.5.8 2.5 1.9 3C9.3 8.7 9.7 4.7 12.5 2z"/></svg>
+        Colore fiamma
+      </button>
+      <button class="qpc-candlelight__button" type="button" data-action="sound" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="qpc-candlelight__waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+        Audio
+      </button>
+    </div>
+
+    <div class="qpc-candlelight__flames" id="qpc-flames" role="group" aria-label="Colore della fiamma" popover>
+      <p class="qpc-candlelight__caption">Ogni elemento colora la fiamma a modo suo</p>
+      <button class="qpc-candlelight__flame" type="button" data-flame="candle"><b>C</b> Candela</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="lithium"><b>Li</b> Litio</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="sodium"><b>Na</b> Sodio</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="potassium"><b>K</b> Potassio</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="calcium"><b>Ca</b> Calcio</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="strontium"><b>Sr</b> Stronzio</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="barium"><b>Ba</b> Bario</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="copper"><b>Cu</b> Rame</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="iron"><b>Fe</b> Ferro</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="magnesium"><b>Mg</b> Magnesio</button>
+      <button class="qpc-candlelight__flame" type="button" data-flame="mix"><b>+</b> Tutti</button>
+    </div>
+
+    <div class="qpc-info">
+      <button class="qpc-info__toggle" type="button" aria-label="Informazioni" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10.75 6h2.5v2.5h-2.5zM10.75 10h2.5v8h-2.5z" fill="currentColor"/>
+        </svg>
+      </button>
+      <dialog class="qpc-info__modal" aria-label="Informazioni">
+        <svg class="qpc-info__git" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>
+        <a class="qpc-info__link" href="https://github.com/quartopianodesign/qpc-candlelight" target="_blank" rel="noopener">Scarica la risorsa su GitHub</a>
+        <form method="dialog"><button class="qpc-info__close" aria-label="Chiudi">×</button></form>
+      </dialog>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      QPC.candlelight({
+        text: '2027',     // cifre disegnate dalle candele
+        flame: 'candle',  // 'lithium', 'sodium', 'copper'… o 'mix' per averli tutti
+        flicker: 1,       // tremolio delle fiamme (0 = ferme)
+        smoke: 1,         // fumo (0 = spento)
+        roughness: 0.5,   // ruvidità del pavimento
+        volume: 0.6       // suoni (0 = parte muto)
+      });
+    });
+  </script>
+
+</body>
+</html>
